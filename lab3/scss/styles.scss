@@ -1,0 +1,260 @@
+// 1. Змінні кольорів
+$primary-color: #1e3a8a;
+$secondary-color: #2563eb;
+$text-color: #1f2937;
+$muted-text-color: #6b7280;
+$surface-color: #ffffff;
+$bg-color: #f3f4f6;
+$border-color: #e5e7eb;
+
+// 2. Змінні розмірів шрифтів
+$font-size-xs: 0.75rem;   // 12px
+$font-size-sm: 0.875rem;  // 14px
+$font-size-base: 1rem;    // 16px
+$font-size-lg: 1.125rem;  // 18px
+$font-size-xl: 1.5rem;    // 24px
+$font-size-2xl: 1.875rem; // 30px
+
+// 3. Мапа брейкпоінтів та міксин
+$breakpoints: (
+  mobile: 576px,
+  tablet: 768px,
+  desktop: 1024px
+);
+
+@mixin respond-to($breakpoint) {
+  @if map-has-key($breakpoints, $breakpoint) {
+    @media (min-width: map-get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  }
+}
+
+// 4. Базові стилі та вкладеність
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: $font-size-base;
+  line-height: 1.5;
+  color: $text-color;
+  background-color: $bg-color;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container,
+.main-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+// 5. Header (адаптивний через Grid / Flex та медіа-запити)
+.site-header {
+  background-color: $surface-color;
+  border-bottom: 1px solid $border-color;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  .header-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding-block: 14px;
+
+    @include respond-to(tablet) {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 24px;
+    }
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: $font-size-base;
+    color: $primary-color;
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background-color: $primary-color;
+      color: $surface-color;
+      font-size: $font-size-xs;
+      letter-spacing: 0.05em;
+    }
+  }
+
+  .main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    @include respond-to(tablet) {
+      justify-content: flex-end;
+      gap: 20px;
+    }
+
+    .nav-link {
+      font-size: $font-size-sm;
+      font-weight: 500;
+      color: $text-color;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+
+      &:hover {
+        background-color: $bg-color;
+        color: $secondary-color;
+      }
+    }
+  }
+}
+
+// 6. Блок новин та CSS Grid сітка
+.main-container {
+  padding-block: 24px 40px;
+
+  @include respond-to(desktop) {
+    padding-block: 32px 48px;
+  }
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+
+  .section-title {
+    margin: 0;
+    font-size: $font-size-xl;
+    font-weight: 700;
+    color: $primary-color;
+
+    @include respond-to(desktop) {
+      font-size: $font-size-2xl;
+    }
+  }
+
+  .all-news-link {
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $secondary-color;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Mobile (< 768px): 1 колонка
+.news-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: stretch;
+
+  // Tablet (768px – 1023px): 2 колонки
+  @media (min-width: 768px) and (max-width: 1023px) {
+    @include respond-to(tablet) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+  }
+
+  // Desktop (>= 1024px): 4 колонки
+  @include respond-to(desktop) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+}
+
+.news-card {
+  display: grid;
+  grid-template-rows: 180px 1fr;
+  background-color: $surface-color;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  &__media {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+  }
+
+  &__date {
+    font-size: $font-size-xs;
+    font-weight: 600;
+    color: $muted-text-color;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: $font-size-lg;
+    line-height: 1.35;
+    color: $text-color;
+
+    a:hover {
+      color: $secondary-color;
+    }
+  }
+
+  &__excerpt {
+    margin: 0;
+    font-size: $font-size-sm;
+    color: $muted-text-color;
+  }
+}
+
+.site-footer {
+  border-top: 1px solid $border-color;
+  background-color: $surface-color;
+  padding-block: 20px;
+  font-size: $font-size-sm;
+  color: $muted-text-color;
+  text-align: center;
+}

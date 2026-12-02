@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Лабораторна робота №3 — Новини університету (Grid + SCSS)</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="https://lpnu.ua/" class="brand" target="_blank" rel="noopener noreferrer">
+        <span class="brand-badge">LPNU</span>
+        <span class="brand-title">Національний університет «Львівська політехніка»</span>
+      </a>
+      <nav class="main-nav" aria-label="Головна навігація">
+        <a href="../index.html" class="nav-link">Головна курсу</a>
+        <a href="#news" class="nav-link">Новини</a>
+        <a href="https://lpnu.ua/" class="nav-link" target="_blank" rel="noopener noreferrer">Сайт ЛП</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container" id="news">
+    <section class="news-section" aria-labelledby="news-heading">
+      <div class="section-header">
+        <h1 id="news-heading" class="section-title">Новини університету</h1>
+        <a href="https://lpnu.ua/" class="all-news-link" target="_blank" rel="noopener noreferrer">Усі новини →</a>
+      </div>
+
+      <div class="news-grid">
+        <article class="news-card">
+          <div class="news-card__media">
+            <img
+              src="https://placehold.co/600x400/1e3a8a/ffffff?text=LPNU+News+1"
+              alt="Подія в університеті"
+              loading="lazy"
+            />
+          </div>
+          <div class="news-card__body">
+            <span class="news-card__date">02.12.2026</span>
+            <h2 class="news-card__title">
+              <a href="#">Розвиток цифрових сервісів та освітніх платформ у Політехніці</a>
+            </h2>
+            <p class="news-card__excerpt">
+              Студенти та викладачі долучилися до практичного воркшопу з сучасної веб-розробки та автоматизації.
+            </p>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <div class="news-card__media">
+            <img
+              src="https://placehold.co/600x400/0f766e/ffffff?text=LPNU+News+2"
+              alt="Наукова конференція"
+              loading="lazy"
+            />
+          </div>
+          <div class="news-card__body">
+            <span class="news-card__date">29.11.2026</span>
+            <h2 class="news-card__title">
+              <a href="#">Міжнародна науково-практична конференція молодих дослідників</a>
+            </h2>
+            <p class="news-card__excerpt">
+              Учасники представили доповіді з інженерії програмного забезпечення, штучного інтелекту та кібербезпеки.
+            </p>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <div class="news-card__media">
+            <img
+              src="https://placehold.co/600x400/7c2d12/ffffff?text=LPNU+News+3"
+              alt="Міжнародна співпраця"
+              loading="lazy"
+            />
+          </div>
+          <div class="news-card__body">
+            <span class="news-card__date">25.11.2026</span>
+            <h2 class="news-card__title">
+              <a href="#">Нові можливості академічної мобільності для здобувачів освіти</a>
+            </h2>
+            <p class="news-card__excerpt">
+              Відкрито подання заявок на семестрове навчання та стажування в університетах-партнерах Європи.
+            </p>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <div class="news-card__media">
+            <img
+              src="https://placehold.co/600x400/312e81/ffffff?text=LPNU+News+4"
+              alt="Хакатон та інновації"
+              loading="lazy"
+            />
+          </div>
+          <div class="news-card__body">
+            <span class="news-card__date">20.11.2026</span>
+            <h2 class="news-card__title">
+              <a href="#">Підсумки студентського хакатону з відкритих даних та урбаністики</a>
+            </h2>
+            <p class="news-card__excerpt">
+              Команди розробили прототипи сервісів для аналізу міської інфраструктури та транспортних потоків.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Лабораторна робота №3. Адаптивна верстка з CSS Grid та SCSS.</p>
+    </div>
+  </footer>
+</body>
+</html>
