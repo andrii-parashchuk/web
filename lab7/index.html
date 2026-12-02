@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Лабораторна робота №7 — Todo API (Fetch API)</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <h1 class="header__title">Менеджер завдань (Todo API) студент 18</h1>
+      <a href="../index.html" class="btn btn--ghost">← Головна курсу</a>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="card form-section" aria-labelledby="formTitle">
+      <h2 id="formTitle" class="section-title">Додати завдання</h2>
+      <form id="todoForm" class="todo-form">
+        <div class="form-row">
+          <label for="titleInput">Назва завдання *</label>
+          <input
+            type="text"
+            id="titleInput"
+            name="title"
+            placeholder="Наприклад: Підготувати звіт з Lab 7"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <label for="descriptionInput">Опис</label>
+          <textarea
+            id="descriptionInput"
+            name="description"
+            rows="2"
+            placeholder="Короткий опис завдання..."
+          ></textarea>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-row">
+            <label for="tagInput">Тег / Категорія</label>
+            <input
+              type="text"
+              id="tagInput"
+              name="tag"
+              value="навчання"
+              placeholder="навчання"
+            />
+          </div>
+
+          <div class="form-row">
+            <label for="deadlineInput">Дедлайн</label>
+            <input
+              type="date"
+              id="deadlineInput"
+              name="deadline"
+            />
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="isDoneInput" name="isDone" />
+          <span>Завдання виконано</span>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" id="submitBtn" class="btn btn--primary">Додати запис</button>
+          <button type="button" id="cancelEditBtn" class="btn btn--secondary hidden">Скасувати редагування</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="list-section" aria-labelledby="listTitle">
+      <div class="list-header">
+        <h2 id="listTitle" class="section-title">Список завдань</h2>
+        <button type="button" id="refreshBtn" class="btn btn--ghost">Оновити список</button>
+      </div>
+
+      <div id="loader" class="loader hidden" role="status" aria-live="polite">
+        <span class="loader__spinner" aria-hidden="true"></span>
+        <span>Завантаження даних з сервера...</span>
+      </div>
+
+      <div id="errorBox" class="error-box hidden" role="alert"></div>
+
+      <div id="todoList" class="todo-list"></div>
+    </section>
+  </main>
+
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+    <symbol id="icon-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 20h9" />
+      <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+    </symbol>
+    <symbol id="icon-delete" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M3 6h18" />
+      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+      <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+    </symbol>
+  </svg>
+
+  <script src="./index.js"></script>
+</body>
+</html>
